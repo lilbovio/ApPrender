@@ -240,25 +240,25 @@ Además, se probó la aplicación en producción (navegador → API en Vercel �
 un usuario de prueba y completar el test VAK, el ledger registró automáticamente un bloque
 `user_registered` y luego uno `vak_set` para ese usuario.
 
-Capturas a incluir (ocultar o recortar los `userId` y cualquier dato personal):
+Capturas (ocultar o recortar los `userId` y cualquier dato personal):
 
-> [CAPTURA 6: estado inicial válido]
+![CAPTURA 6: estado inicial válido](CAPTURA6.png)
 > `npm run ledger:verify-users`  → `CADENA VÁLIDA (3 bloques)` y `USUARIOS CONSISTENTES (1 usuarios)`
 
-> [CAPTURA 7: ataque al usuario y detección]
+![CAPTURA 7: ataque al usuario y detección](CAPTURA7.png)
 > `npm run ledger:tamper -- user --email <email de prueba> --field name --value "Nombre alterado" --confirm`
 > `npm run ledger:verify-users`  → `INCONSISTENCIAS CON USERS: 1 problema(s)` con `user_modified`
 > `npm run ledger:tamper -- restore --confirm`
 
-> [CAPTURA 8: ataque a un bloque y detección]
+![CAPTURA 8: ataque a un bloque y detección](CAPTURA8.png)
 > `npm run ledger:tamper -- block --index 1 --confirm`
 > `npm run ledger:verify-users`  → `CADENA NO VÁLIDA ... bloque 1: El contenido fue alterado ...`
 > `npm run ledger:tamper -- restore --confirm`
 
-> [CAPTURA 9: estado restaurado]
+![CAPTURA 9: estado restaurado](CAPTURA9.png)
 > `npm run ledger:verify-users`  → cadena válida y usuarios consistentes
 
-> [CAPTURA 10: bloques creados por la aplicación]
+![CAPTURA 10: bloques creados por la aplicación](CAPTURA10.png)
 > Colección `ledgerblocks` en Atlas (Data Explorer) mostrando los bloques `user_registered` y
 > `vak_set` del usuario de prueba, con `prev_hash` igual al `hash` del bloque anterior.
 
@@ -282,7 +282,7 @@ duplicado, cada tipo de inconsistencia con `users`, paridad de hashes entre las 
 servidor y de `blockchain/`, que ningún log contenga emails, hashes de contraseña ni huellas, y
 que `recordUserEventSafe` no lance ante errores, tiempos de espera ni `LEDGER_DISABLED`.
 
-> [CAPTURA 11: salida de `npm test` en `blockchain/` con 125 pruebas correctas]
+![CAPTURA 11: salida de `npm test` en `blockchain/` con 125 pruebas correctas](CAPTURA11.png)
 
 ## 6. Limitaciones
 
