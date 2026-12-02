@@ -197,24 +197,24 @@ Ejecutar desde la carpeta `blockchain/`. En PowerShell las comillas dentro de JS
 pasar argumentos a Node; para las capturas es más simple usar texto plano (se guarda como
 `{"message": ...}`) o ejecutar los comandos desde Git Bash.
 
-> [CAPTURA 1: reinicio y registros agregados]
+![CAPTURA 1: reinicio y registros agregados](CAPTURA1.png)
 > `node cli.js reset`
 > `node cli.js add "Ana completo la leccion Sumas"`
 > `node cli.js add "Luis obtuvo la insignia Primera leccion"`
 
-> [CAPTURA 2: cadena completa con index, timestamp, data, prev_hash y hash]
+![CAPTURA 2: cadena completa con index, timestamp, data, prev_hash y hash](CAPTURA2.png)
 > `node cli.js show`
 > (se ve que el `prev_hash` de cada bloque es el `hash` del anterior)
 
-> [CAPTURA 3: verificación correcta]
+![CAPTURA 3: verificación correcta](CAPTURA3.png)
 > `node cli.js verify`  → `✔ CADENA VÁLIDA (3 bloques verificados)`
 
-> [CAPTURA 4: ataque y detección]
+![CAPTURA 4: ataque y detección](CAPTURA4.png)
 > `node cli.js tamper 1 "Ana completo 100 lecciones"`
 > `node cli.js verify`  → `✘ CADENA CORRUPTA`, con el bloque #1: "El contenido fue alterado: el
 > hash recalculado no coincide con el almacenado"
 
-> [CAPTURA 5 (opcional): demostración automática]
+![CAPTURA 5 (opcional): demostración automática](CAPTURA5.png)
 > `node cli.js demo` (crea la cadena, la verifica, cambia el `xp` del bloque #1 a 9999 y la
 > vuelve a verificar)
 
